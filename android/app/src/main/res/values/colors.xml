@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#201E29</color>
+    <color name="kelasjs_paper">#FAF8F4</color>
+    <color name="kelasjs_ink">#25232D</color>
+    <color name="kelasjs_amber">#FFD477</color>
+</resources>
