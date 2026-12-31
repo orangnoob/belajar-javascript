@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.KelasJS.Base" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="Base.KelasJS" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:colorAccent">#FFA27D</item>
         <item name="android:windowBackground">@color/kelasjs_paper</item>
