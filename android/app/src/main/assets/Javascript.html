@@ -410,6 +410,111 @@ noscript .nojs{max-width:640px;margin:80px auto;padding:24px;text-align:center;f
   [data-reveal]{opacity:1;transform:none}
   .confetti{display:none}
 }
+
+/* ============ ANDROID / MOBILE APP SHELL ============ */
+.mobile-nav,.mobile-fab,.mobile-sheet-backdrop{display:none}
+@media(max-width:760px){
+  body{font-size:15px;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .hdr{position:sticky;top:0;z-index:70}
+  .hdr-in{min-height:58px;padding-top:7px;padding-bottom:7px;gap:8px}
+  .brand{font-size:21px;min-height:42px}
+  .brand-badge{width:34px;height:34px}
+  .hdr .tabs{display:none}
+  .wrap{padding-left:16px;padding-right:16px}
+  #konten{padding-top:12px}
+  .hero{padding:25px 20px;border-radius:19px;gap:18px}
+  .hero h1{font-size:clamp(2.15rem,10vw,3rem)}
+  .hero-art svg{max-width:230px}
+  .hero-cta{display:grid;grid-template-columns:1fr}
+  .hero-cta .btn{width:100%}
+  .sec{margin-top:38px}
+  .page-head{padding-top:4px}
+  .page-title{font-size:1.9rem}
+  .stats{gap:9px}
+  .stat{gap:9px;padding:11px}
+  .stat-ic{width:38px;height:38px}
+  .stat-v{font-size:1.3rem}
+  .stat-l{font-size:.72rem}
+  .levels{gap:11px}
+  .lvl{padding:17px}
+  .prog-card{padding:17px}
+  .mat-grid{gap:12px}
+  .side{padding:12px;border-radius:14px}
+  .side-head{margin-bottom:6px}
+  .lesson-list{margin-top:8px}
+  .litem{min-height:40px;padding:6px 10px;font-size:.8rem}
+  .mat-article{padding:18px 16px;border-radius:14px}
+  .mat-title{font-size:1.55rem}
+  .mat-nav{gap:8px}
+  .mat-nav .btn{flex:1;min-width:0;padding:0 11px;font-size:.83rem}
+  .code{margin-top:17px}
+  .code-head{padding:9px 10px}
+  .code-actions{width:100%}
+  .code pre{font-size:.78rem;padding:13px}
+  .out{font-size:.75rem;padding:10px 12px}
+  .quick{margin-top:20px}
+  .qopt{font-size:.85rem}
+  .footer{display:none}
+  .mobile-nav{
+    position:fixed;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    left:0;right:0;bottom:0;z-index:90;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    background:rgba(255,253,249,.97);border-top:1px solid var(--line);
+    box-shadow:0 -8px 28px rgba(37,35,45,.08);backdrop-filter:blur(16px)
+  }
+  .mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:54px;border-radius:12px;color:var(--muted);font-size:.68rem;font-weight:700}
+  .mobile-nav button .ic{width:21px;height:21px}
+  .mobile-nav button.on{background:var(--peach-tint);color:var(--peach-deep)}
+  .mobile-nav button:active{transform:scale(.96)}
+  .mobile-fab{
+    position:fixed;display:flex;align-items:center;justify-content:center;gap:9px;
+    right:17px;bottom:calc(83px + env(safe-area-inset-bottom));z-index:85;
+    min-width:54px;height:54px;padding:0 18px;border-radius:18px;
+    background:var(--dark);color:#fff;box-shadow:0 8px 24px rgba(32,30,41,.25);
+    font-size:.85rem;font-weight:700;transition:transform .15s,opacity .15s
+  }
+  .mobile-fab:active{transform:scale(.94)}
+  .mobile-fab .ic{width:21px;height:21px;color:var(--peach)}
+  .mobile-fab:disabled{opacity:.5}
+  .mobile-sheet-backdrop{
+    position:fixed;display:flex;align-items:flex-end;justify-content:center;
+    inset:0;z-index:120;background:rgba(25,22,30,.42);opacity:0;pointer-events:none;
+    transition:opacity .22s
+  }
+  .mobile-sheet-backdrop.open{opacity:1;pointer-events:auto}
+  .mobile-sheet{
+    width:100%;max-height:min(78vh,720px);overflow:auto;
+    padding:10px 18px calc(22px + env(safe-area-inset-bottom));
+    border-radius:22px 22px 0 0;background:var(--surface);
+    transform:translateY(24px);transition:transform .24s cubic-bezier(.2,.7,.2,1);
+    box-shadow:0 -12px 36px rgba(0,0,0,.16)
+  }
+  .mobile-sheet-backdrop.open .mobile-sheet{transform:translateY(0)}
+  .sheet-grip{width:38px;height:4px;border-radius:9px;background:#d7d0c7;margin:2px auto 16px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .sheet-head h2{font-size:1.2rem}
+  .sheet-close{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#f2eee8}
+  .sheet-links{display:grid;gap:5px}
+  .sheet-link{display:flex;align-items:center;gap:13px;min-height:52px;padding:0 13px;border-radius:12px;text-align:left;font-weight:700}
+  .sheet-link .ic{color:var(--peach-deep);width:21px;height:21px}
+  .sheet-link.on{background:var(--peach-tint);color:var(--peach-deep)}
+  .sheet-divider{height:1px;background:var(--line);margin:12px 0}
+  .sheet-label{font-size:.7rem;letter-spacing:.12em;font-weight:700;color:var(--muted);margin:0 0 8px}
+  .sheet-lessons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .sheet-lesson{min-height:43px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;text-align:left;font-size:.76rem;font-weight:600}
+  .sheet-lesson.on{background:var(--peach-tint);border-color:#eccdb4;color:var(--peach-deep)}
+  .sheet-lesson span{font-family:var(--mono);font-size:.68rem;color:var(--faint);margin-right:5px}
+  .toasts{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .wrap{padding-left:13px;padding-right:13px}
+  .mobile-fab{right:13px}
+  .stat{padding:9px}
+  .stat-ic{width:34px;height:34px}
+  .sheet-lessons{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -433,6 +538,25 @@ noscript .nojs{max-width:640px;margin:80px auto;padding:24px;text-align:center;f
   <span>KelasJS. &nbsp;&middot;&nbsp; <span id="foot-store">Progres tersimpan otomatis di perangkat ini.</span></span>
   <span class="foot-hints"><span><kbd>/</kbd> cari materi</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> jalankan kode</span></span>
 </footer>
+
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi bawah">
+  <button data-action="nav" data-page="Beranda"><span class="nav-icon"></span><span>Beranda</span></button>
+  <button data-action="nav" data-page="Materi Belajar"><span class="nav-icon"></span><span>Materi</span></button>
+  <button data-action="nav" data-page="Playground"><span class="nav-icon"></span><span>Kode</span></button>
+  <button data-action="mobile-sheet"><span class="nav-icon"></span><span>Lainnya</span></button>
+</nav>
+<button class="mobile-fab" id="mobile-fab" data-action="mobile-fab" aria-label="Aksi cepat"></button>
+<div class="mobile-sheet-backdrop" id="mobile-sheet-backdrop" aria-hidden="true">
+  <section class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-sheet-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="mobile-sheet-title">Navigasi & materi</h2><button class="sheet-close" data-action="mobile-sheet-close" aria-label="Tutup">__ICON_X__</button></div>
+    <div class="sheet-links" id="mobile-sheet-links"></div>
+    <div class="sheet-divider"></div>
+    <p class="sheet-label">DAFTAR MATERI</p>
+    <div class="sheet-lessons" id="mobile-sheet-lessons"></div>
+  </section>
+</div>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -1168,7 +1292,7 @@ function render(focusHead){
   const main = $('#konten');
   main.innerHTML = pageHTML();
   main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter');
-  updateTabs(); updateHdrLine();
+  updateTabs(); updateHdrLine(); updateMobileChrome();
   afterRender(focusHead);
 }
 function afterRender(focusHead){
@@ -1225,6 +1349,56 @@ function spawnConfetti(){
   }
   setTimeout(()=>{ box.innerHTML = ''; }, 1800);
 }
+
+/* ================= MOBILE NAVIGATION ================= */
+function closeMobileSheet(){
+  const backdrop = $('#mobile-sheet-backdrop');
+  if(!backdrop) return;
+  backdrop.classList.remove('open');
+  backdrop.setAttribute('aria-hidden','true');
+}
+function openMobileSheet(){
+  const backdrop = $('#mobile-sheet-backdrop');
+  if(!backdrop) return;
+  const links = $('#mobile-sheet-links');
+  links.innerHTML = TABS.map(([page,short,ic]) =>
+    '<button class="sheet-link ' + (state.page===page?'on':'') + '" data-action="nav" data-page="' + page + '">' +
+    icon(ic,20) + '<span>' + page + '</span></button>'
+  ).join('');
+  const lessons = $('#mobile-sheet-lessons');
+  lessons.innerHTML = LEVELS.flatMap((level,li)=>level.lessons.map((lesson,idx)=>
+    '<button class="sheet-lesson ' + (state.page==='Materi Belajar' && state.level===li && state.lesson===idx?'on':'') +
+    '" data-action="mobile-lesson" data-level="' + li + '" data-lesson="' + idx + '">' +
+    '<span>' + (li+1) + '.' + String(idx+1).padStart(2,'0') + '</span>' + esc(lesson.t) + '</button>'
+  )).join('');
+  backdrop.classList.add('open');
+  backdrop.setAttribute('aria-hidden','false');
+}
+function updateMobileChrome(){
+  const nav = $('#mobile-nav');
+  if(nav){
+    nav.querySelectorAll('button').forEach(btn=>{
+      const active = btn.dataset.page===state.page || (btn.dataset.action==='mobile-sheet' && state.page==='Referensi');
+      btn.classList.toggle('on',active);
+      const page = btn.dataset.page || '';
+      const entry = TABS.find(t=>t[0]===page);
+      const name = btn.dataset.action==='mobile-sheet' ? 'layers' : (entry ? entry[2] : 'home');
+      const holder = btn.querySelector('.nav-icon');
+      if(holder) holder.innerHTML = icon(name,21);
+      if(active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
+    });
+  }
+  const fab = $('#mobile-fab');
+  if(!fab) return;
+  let action = 'resume', label = 'Lanjut belajar', ic = 'play';
+  if(state.page==='Materi Belajar'){ action='mobile-sheet'; label='Daftar materi'; ic='book'; }
+  else if(state.page==='Playground'){ action='pg-run'; label='Jalankan'; ic='play'; }
+  else if(state.page==='Assessment'){ action='quiz-study'; label='Lihat materi'; ic='book'; }
+  else if(state.page==='Referensi'){ action='mobile-ref-search'; label='Cari referensi'; ic='grid'; }
+  fab.dataset.action=action;
+  fab.innerHTML=icon(ic,21)+'<span>'+label+'</span>';
+}
+
 function updateTabs(){
   document.querySelectorAll('.tab').forEach(t => {
     const on = t.dataset.page === state.page;
@@ -1409,7 +1583,22 @@ document.addEventListener('click', e => {
   if(!el) return;
   const a = el.dataset.action;
   switch(a){
-    case 'nav': go(el.dataset.page); break;
+    case 'nav': closeMobileSheet(); go(el.dataset.page); break;
+
+    case 'mobile-sheet': openMobileSheet(); break;
+    case 'mobile-sheet-close': closeMobileSheet(); break;
+    case 'mobile-lesson':
+      state.level=parseInt(el.dataset.level); state.lesson=parseInt(el.dataset.lesson);
+      state.last={l:state.level,i:state.lesson}; persist(); closeMobileSheet(); go('Materi Belajar'); break;
+    case 'mobile-fab':
+      if(state.page==='Beranda') resume();
+      else if(state.page==='Materi Belajar') openMobileSheet();
+      else if(state.page==='Playground') pgRun();
+      else if(state.page==='Assessment') go('Materi Belajar');
+      else { const input=$('#ref-search'); if(input){input.focus();input.scrollIntoView({behavior:'smooth',block:'center'});} }
+      break;
+    case 'mobile-ref-search': { const input=$('#ref-search'); if(input){input.focus();input.scrollIntoView({behavior:'smooth',block:'center'});} break; }
+
     case 'resume': resume(); break;
     case 'hero-last': state.level = state.last.l; state.lesson = state.last.i; go('Materi Belajar'); break;
     case 'home-level': selectLevel(parseInt(el.dataset.level)); go('Materi Belajar'); break;
@@ -1499,6 +1688,15 @@ window.addEventListener('scroll', ()=>{
   scrollTick = true;
   requestAnimationFrame(()=>{ $('#hdr').classList.toggle('scrolled', window.scrollY > 8); scrollTick = false; });
 }, { passive:true });
+
+
+document.addEventListener('click', e=>{
+  const backdrop=$('#mobile-sheet-backdrop');
+  if(backdrop && e.target===backdrop) closeMobileSheet();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') closeMobileSheet();
+});
 
 /* ================= INISIALISASI ================= */
 loadStore();
