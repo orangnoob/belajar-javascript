@@ -21,7 +21,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kelasjs-android-\${{ github.ref }}
+  group: kelasjs-android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -48,42 +48,42 @@ jobs:
       - name: Resolve app version
         shell: bash
         run: |
-          if [[ "\${GITHUB_REF}" == refs/tags/v* ]]; then
-            VERSION_NAME="\${GITHUB_REF_NAME#v}"
-            RELEASE_TAG="\${GITHUB_REF_NAME}"
-          elif [[ "\${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
-            VERSION_NAME="0.1.0-pr.\${GITHUB_RUN_NUMBER}"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION_NAME="${GITHUB_REF_NAME#v}"
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+          elif [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+            VERSION_NAME="0.1.0-pr.${GITHUB_RUN_NUMBER}"
             RELEASE_TAG=""
           else
-            VERSION_NAME="0.1.0-build.\${GITHUB_RUN_NUMBER}"
-            RELEASE_TAG="v\${VERSION_NAME}"
+            VERSION_NAME="0.1.0-build.${GITHUB_RUN_NUMBER}"
+            RELEASE_TAG="v${VERSION_NAME}"
           fi
 
           VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
-          APK_NAME="KelasJS-\${VERSION_NAME}.apk"
-          echo "VERSION_NAME=\${VERSION_NAME}" >> "\${GITHUB_ENV}"
-          echo "VERSION_CODE=\${VERSION_CODE}" >> "\${GITHUB_ENV}"
-          echo "APK_NAME=\${APK_NAME}" >> "\${GITHUB_ENV}"
-          echo "RELEASE_TAG=\${RELEASE_TAG}" >> "\${GITHUB_ENV}"
-          echo "Building KelasJS \${VERSION_NAME} (versionCode \${VERSION_CODE})"
+          APK_NAME="KelasJS-${VERSION_NAME}.apk"
+          echo "VERSION_NAME=${VERSION_NAME}" >> "${GITHUB_ENV}"
+          echo "VERSION_CODE=${VERSION_CODE}" >> "${GITHUB_ENV}"
+          echo "APK_NAME=${APK_NAME}" >> "${GITHUB_ENV}"
+          echo "RELEASE_TAG=${RELEASE_TAG}" >> "${GITHUB_ENV}"
+          echo "Building KelasJS ${VERSION_NAME} (versionCode ${VERSION_CODE})"
 
       - name: Validate Android project and build release APK
         working-directory: android
-        run: gradle --no-daemon clean lint assembleRelease -PVERSION_NAME="\${VERSION_NAME}" -PVERSION_CODE="\${VERSION_CODE}"
+        run: gradle --no-daemon clean lint assembleRelease -PVERSION_NAME="${VERSION_NAME}" -PVERSION_CODE="${VERSION_CODE}"
 
       - name: Verify and name APK
         shell: bash
         run: |
           APK="android/app/build/outputs/apk/release/app-release.apk"
-          test -s "\${APK}"
-          cp "\${APK}" "\${APK_NAME}"
-          sha256sum "\${APK_NAME}"
+          test -s "${APK}"
+          cp "${APK}" "${APK_NAME}"
+          sha256sum "${APK_NAME}"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: KelasJS-\${{ env.VERSION_NAME }}-APK
-          path: \${{ env.APK_NAME }}
+          name: KelasJS-${{ env.VERSION_NAME }}-APK
+          path: ${{ env.APK_NAME }}
           if-no-files-found: error
           retention-days: 30
 
@@ -91,11 +91,11 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: \${{ env.RELEASE_TAG }}
-          target_commitish: \${{ github.sha }}
-          name: KelasJS \${{ env.VERSION_NAME }}
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: ${{ github.sha }}
+          name: KelasJS ${{ env.VERSION_NAME }}
           prerelease: false
           make_latest: true
           generate_release_notes: true
           overwrite_files: true
-          files: \${{ env.APK_NAME }}
+          files: ${{ env.APK_NAME }}
